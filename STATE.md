@@ -11,17 +11,17 @@
   - specs/bughunter/plan.md
   - specs/bughunter/tasks.md
   - STATE.md
-- Ainda não há código criado.
+- A fundação da solução e dos projetos (BH-01) foi criada; nenhuma funcionalidade das fases seguintes foi implementada.
 - Não houve commit, publicação ou envio deste conteúdo a serviço externo.
 
 ## Próxima tarefa
 
-BH-01 aguarda autorização de implementação.
+BH-01 está concluída.
 
-A próxima tarefa será a BH-01 (Fase 1): criar a solução e os projetos com fronteiras de arquitetura, conforme specs/bughunter/plan.md e specs/bughunter/tasks.md. Iniciar somente após autorização explícita de implementação. Uma tarefa por vez.
+A próxima tarefa é BH-02 (Fase 1), pendente de autorização explícita de implementação. Executar somente uma tarefa por vez.
 
 ## Evidência
 
-- Documentos listados acima criados e conferidos contra o desenho aprovado.
-- Nenhuma evidência de código, build ou testes nesta etapa, porque nenhuma tarefa de implementação foi executada.
-- Todas as tarefas BH-01 a BH-25 estão com Status "Pendente" em specs/bughunter/tasks.md.
+- `dotnet build BugHunter.sln --no-restore`: compilação com êxito, 0 avisos e 0 erros.
+- `dotnet test BugHunter.sln --no-restore`: teste arquitetural aprovado (1 teste); os outros cinco projetos de teste ainda não contêm testes.
+- BH-01 está marcada como Concluída com a evidência acima; BH-02 a BH-25 permanecem Pendentes em specs/bughunter/tasks.md.
