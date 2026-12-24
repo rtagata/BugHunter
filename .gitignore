@@ -1,0 +1,44 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+
+# .NET
+project.lock.json
+project.fragment.lock.json
+*.user
+*.suo
+*.cache
+*.pdb
+*.mdb
+*.opendb
+*.sdf
+*.publishsettings
+*.azurePubxml
+*.publish.xml
+
+# Visual Studio
+.vs/
+*.sln.docstates
+
+# JetBrains Rider / IntelliJ
+.idea/
+*.sln.iml
+
+# Local configuration and secrets
+appsettings.Development.json
+appsettings.Local.json
+*.secrets.json
+.env
+.env.*
+!.env.example
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
