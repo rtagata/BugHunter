@@ -1,3 +1,4 @@
+// Fase 1 - Passo 2
 using BugHunter.Domain;
 using Xunit.Abstractions;
 

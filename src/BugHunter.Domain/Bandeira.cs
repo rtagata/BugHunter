@@ -1,3 +1,4 @@
+// Fase 1 - Passo 1
 namespace BugHunter.Domain;
 
 // Bandeira de triagem do achado, decidida somente pelo desenvolvedor.
