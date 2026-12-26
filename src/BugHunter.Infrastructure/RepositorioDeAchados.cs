@@ -15,6 +15,7 @@ public sealed class RepositorioDeAchados(BugHunterDbContext banco)
         var existe = await banco.Achados
             .AnyAsync(a => a.ImpressaoDigital == achado.ImpressaoDigital, ct);
         if (existe) return false;
+        ;
 
         banco.Achados.Add(achado);
         await banco.SaveChangesAsync(ct);
