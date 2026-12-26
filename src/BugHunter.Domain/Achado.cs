@@ -29,18 +29,18 @@ public sealed class Achado
         ImpressaoDigital = CalcularImpressaoDigital(repositorio, arquivo, linha, regra);
     }
 
-    public string Repositorio { get; }
-    public string Arquivo { get; }
-    public int Linha { get; }
-    public string Regra { get; }
-    public string Descricao { get; }
-    public int Gravidade { get; }
-    public int Confianca { get; }
+    public string Repositorio { get; private set; }
+    public string Arquivo { get; private set; }
+    public int Linha { get; private set; }
+    public string Regra { get; private set; }
+    public string Descricao { get; private set; }
+    public int Gravidade { get; private set; }
+    public int Confianca { get; private set; }
     public Bandeira Bandeira { get; private set; }
     public string? MotivoAmarelo { get; private set; }
     public DateTimeOffset? PrazoAmarelo { get; private set; }
     public string? ProvaVerde { get; private set; }
-    public string ImpressaoDigital { get; }
+    public string ImpressaoDigital { get; private set; }
 
     // Marca amarelo: nao vou atuar, exige motivo e prazo de validade.
     public void MarcarAmarelo(string motivo, DateTimeOffset prazo)

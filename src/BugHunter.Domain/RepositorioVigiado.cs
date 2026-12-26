@@ -5,27 +5,32 @@ namespace BugHunter.Domain;
 // padrao da ronda automatica e de 6 horas.
 public sealed class RepositorioVigiado
 {
-    // Cria a ficha a partir da URL, nascendo ativo.
-    public RepositorioVigiado(string endereco, TimeSpan? intervaloRonda = null)
+    // Cria a ficha a partir da URL, com ronda padrao de 6 horas.
+    public RepositorioVigiado(string endereco)
+        : this(endereco, TimeSpan.FromHours(6))
+    {
+    }
+
+    // Cria a ficha a partir da URL, com intervalo de ronda informado.
+    public RepositorioVigiado(string endereco, TimeSpan intervaloRonda)
     {
         if (string.IsNullOrWhiteSpace(endereco) ||
             !Uri.TryCreate(endereco.Trim(), UriKind.Absolute, out var uri) ||
             uri.Scheme is not ("http" or "https"))
             throw new ArgumentException("Endereco precisa ser uma URL valida.", nameof(endereco));
-
-        IntervaloRonda = intervaloRonda ?? TimeSpan.FromHours(6);
-        if (IntervaloRonda < TimeSpan.FromHours(1))
+        if (intervaloRonda < TimeSpan.FromHours(1))
             throw new ArgumentOutOfRangeException(nameof(intervaloRonda),
                 "Intervalo de ronda minimo e 1 hora.");
 
         Endereco = endereco.Trim();
         Nome = ExtrairNome(Endereco);
+        IntervaloRonda = intervaloRonda;
         Ativo = true;
     }
 
-    public string Nome { get; }
-    public string Endereco { get; }
-    public TimeSpan IntervaloRonda { get; }
+    public string Nome { get; private set; }
+    public string Endereco { get; private set; }
+    public TimeSpan IntervaloRonda { get; private set; }
     public bool Ativo { get; private set; }
     public DateTimeOffset? UltimaVarredura { get; private set; }
 
