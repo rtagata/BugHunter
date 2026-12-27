@@ -4,7 +4,7 @@ using BugHunter.Domain;
 namespace BugHunter.Infrastructure;
 
 // Leitor de repositorio varre a pasta do codigo e corta em trechos.
-// Ignora pastas de lixo como bin, obj e .git, e arquivos que nao sao codigo.
+// Ignora pastas de lixo como bin, obj, .git e .vs, e arquivos que nao sao codigo.
 // Nenhum arquivo precisa ser mapeado na mao: ele descobre tudo sozinho.
 public sealed class LeitorDeRepositorio
 {
@@ -12,7 +12,7 @@ public sealed class LeitorDeRepositorio
         [".cs", ".py", ".js", ".ts", ".java", ".go", ".md", ".json", ".yml", ".yaml"];
 
     private static readonly string[] PastasIgnoradas =
-        ["bin", "obj", ".git", ".idea", "node_modules"];
+        ["bin", "obj", ".git", ".idea", ".vs", "node_modules"];
 
     private const int LinhasPorTrecho = 60;
     private const int Sobreposicao = 10;
